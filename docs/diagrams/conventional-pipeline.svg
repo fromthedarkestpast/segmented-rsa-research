@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Conventional RSA key-generation pipeline</title><desc id="desc">Independent random candidates are searched for two distinct primes. The primes are combined into a modulus and a private exponent is calculated.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#42647d"/></marker></defs>
+<rect width="1200" height="650" fill="#f7fafc"/><text x="60" y="65" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#17324d">CONVENTIONAL RSA — KEY-GENERATION PIPELINE</text><text x="60" y="100" font-family="Arial,sans-serif" font-size="18" fill="#526779">Baseline implementation · two independent prime searches</text>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#17324d">
+<rect x="95" y="155" width="420" height="105" rx="14" fill="#e5f0f7" stroke="#315b78" stroke-width="3"/><text x="305" y="195" font-size="24" font-weight="700">Random candidate stream</text><text x="305" y="230" font-size="18">factor p · top bits set · odd</text>
+<rect x="685" y="155" width="420" height="105" rx="14" fill="#e5f0f7" stroke="#315b78" stroke-width="3"/><text x="895" y="195" font-size="24" font-weight="700">Random candidate stream</text><text x="895" y="230" font-size="18">factor q · top bits set · odd</text>
+<rect x="95" y="335" width="420" height="105" rx="14" fill="#fff0d9" stroke="#bd7a22" stroke-width="3"/><text x="305" y="375" font-size="24" font-weight="700">Probable-prime search</text><text x="305" y="410" font-size="18">reject unsuitable candidates · accept p</text>
+<rect x="685" y="335" width="420" height="105" rx="14" fill="#fff0d9" stroke="#bd7a22" stroke-width="3"/><text x="895" y="375" font-size="24" font-weight="700">Probable-prime search</text><text x="895" y="410" font-size="18">reject unsuitable candidates · accept q</text>
+<rect x="300" y="520" width="600" height="100" rx="14" fill="#e6f3e9" stroke="#36734b" stroke-width="3"/><text x="600" y="560" font-size="24" font-weight="700">Construct conventional RSA key</text><text x="600" y="595" font-size="19">n = p × q · λ(n) = lcm(p−1, q−1) · d = e⁻¹ mod λ(n)</text>
+</g>
+<g stroke="#42647d" stroke-width="4" fill="none" marker-end="url(#arrow)"><path d="M305 260 V335"/><path d="M895 260 V335"/><path d="M305 440 L465 520"/><path d="M895 440 L735 520"/></g>
+</svg>
