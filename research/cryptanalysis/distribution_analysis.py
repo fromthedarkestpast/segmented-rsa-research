@@ -77,9 +77,9 @@ def run(samples=1000, bits=256, limit=100000):
                 for j in range(y)
             }
 
-    # For Y = 5 + byte % 6, the first two outcomes have 43/256 preimages
-    # and the remaining four have 42/256 preimages.
-    expected_y = {str(y): (43 if y in (5, 6) else 42) / 256
+    # 256 byte values modulo 6 yield 43 preimages for residues 0..3,
+    # and 42 preimages for residues 4..5.
+    expected_y = {str(y): (43 if y in (5, 6, 7, 8) else 42) / 256
                   for y in range(5, 11)}
     y_counts = collections.Counter(r["Y"] for r in rows)
     elapsed = time.perf_counter() - started
