@@ -1,0 +1,85 @@
+SEGMENTED RSA RESEARCH — NEXT TEST PLAN
+Version: 2026-12-12
+
+GOAL
+Evaluate the current HKDF-replacement prototype without conflating empirical
+statistics, implementation integrity, and RSA factoring security. Keep the
+original cross-prime segment-replacement idea as a separate variant.
+
+TEST 1 — REPRODUCIBLE BASELINE (CURRENT)
+- Run the full pytest suite in GitHub Actions.
+- Run the distribution diagnostic at 50 samples and 128-bit factors.
+- Preserve the JSON report as a CI artifact.
+- Treat this small run as a pipeline/smoke test, not a statistical conclusion.
+PASS: tests and diagnostic finish; report artifact is produced.
+
+TEST 2 — DISTRIBUTION AND BIAS
+- Run at least 1,000 independent key-generation samples at 256-bit factors.
+- Compare segmented outputs with conventional random probable primes at the
+  same factor size.
+- Measure Y and C frequencies, position frequencies conditional on Y,
+  per-bit frequencies, Hamming distances, segment preservation, and prime
+  search attempts.
+- Report confidence intervals and correct for multiple comparisons.
+- Check modulo-reduction bias in Y selection (Y = 5 + byte mod 6).
+PASS: no unexplained deviation beyond the predeclared statistical thresholds.
+NOTE: passing does not prove cryptographic uniformity.
+
+TEST 3 — DETERMINISM / INTEGRITY
+- Define a canonical, versioned input/output transcript for a generated key.
+- Regenerate from the same seeds and parameters on independent runs.
+- Inject single-bit faults into each seed, derived Y/C, segment positions,
+  replacement stream, candidate prime, and RSA arithmetic.
+- Verify that an independent checker detects altered transcripts and invalid
+  RSA relationships.
+- Distinguish accidental-fault detection from adversarial tamper resistance.
+PASS: every injected fault in the defined fault model is detected; known-answer
+vectors agree across independent implementations.
+
+TEST 4 — SEED / OUTPUT RELATIONSHIP
+- Quantify known-bit structure and correlations between each seed and output
+  factor over large samples.
+- Determine whether selected replacement segments actually change and whether
+  unselected segments remain invariant, accounting for forced endpoint bits.
+- Evaluate whether the factor structure creates a practical partial-known-bits
+  attack surface. Use toy sizes first; investigate lattice/Coppersmith methods
+  with a specialist implementation before drawing conclusions.
+PASS: publish reproducible measurements and attack/no-attack limits. Do not
+interpret preserved-bit percentage as a security percentage.
+
+TEST 5 — ORIGINAL CROSS-PRIME VARIANT
+- Implement as a separate, explicitly named variant; do not overwrite the
+  current HKDF-replacement implementation.
+- Specify exact bit direction, segment mapping, collision handling, and
+  endpoint behavior.
+- Re-run Tests 1–4 independently for both variants.
+PASS: variants are reproducible and results are directly comparable.
+
+TEST 6 — RSA FUNCTIONALITY / PERFORMANCE
+- Verify p and q are distinct probable primes, N has the intended bit length,
+  gcd(e, lambda(N)) = 1, and encrypt/decrypt round trips pass.
+- Benchmark conventional and segmented generation at matching sizes with
+  repeated trials; report median, spread, and attempt counts.
+PASS: no functional failures; performance overhead is measured rather than
+assumed.
+
+TEST 7 — SMALL-SCALE ATTACK EXPERIMENTS
+- Generate toy moduli (e.g. 64–256-bit factors) for controlled factoring tests.
+- Compare factoring effort against conventional RSA controls of the same size.
+- Record methods, parameters, hardware, and runtimes.
+PASS: results are reproducible; do not extrapolate toy factoring results to
+RSA-2048 security.
+
+ORDER / PRIORITY
+1. Complete Test 1 and inspect the CI artifact.
+2. Run Test 2 with larger samples and a conventional-prime control.
+3. Specify and implement the independent integrity checker, then Test 3.
+4. Only then attempt structured partial-known-bits cryptanalysis (Test 4).
+5. Preserve and test the original cross-prime concept as a separate variant.
+6. Run comparative performance and toy factoring experiments.
+
+SAFETY / CLAIMS
+Research only. This prototype is not suitable for production cryptography.
+Statistical tests cannot establish factoring hardness. Deterministic replay is
+not proof that the machine or code is trustworthy; independent verification,
+known-answer vectors, and explicit fault injection are required.
