@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Exploratory diagnostics for segmented RSA. Not a security proof."""
-import argparse, collections, json, statistics, time
+import argparse, collections, json, statistics, sys, time
 from pathlib import Path
+
+# Make direct execution from the repository root reliable.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from segmented_rsa_unrestricted import (
     encode_seeds, layout, positions, search_prime, segmented_prime
 )
@@ -10,17 +13,16 @@ def run(samples=300, bits=256, limit=100000):
     rows = []
     started = time.perf_counter()
     for _ in range(samples):
-        sp, asp, _ = search_prime(bits, limit)
-        sq, asq, _ = search_prime(bits, limit)
+        sp, _, _ = search_prime(bits, limit)
+        sq, _, _ = search_prime(bits, limit)
         while sp == sq:
-            sq, more, _ = search_prime(bits, limit)
-            asq += more
+            sq, _, _ = search_prime(bits, limit)
         master = encode_seeds([sp, sq], bits)
         y, c, widths = layout(master, bits)
         factor_rows = []
         for factor, seed in enumerate((sp, sq)):
             selected = positions(master, factor, y, c)
-            out, attempts, elapsed = segmented_prime(
+            out, attempts, _ = segmented_prime(
                 seed, bits, widths, selected, master, factor, limit
             )
             offset = 0
@@ -55,10 +57,9 @@ def run(samples=300, bits=256, limit=100000):
                             for r in group for k in (0, 1))
                 for j in range(y)
             }
-    report = {
+    return {
         "warning": "Exploratory diagnostics only; no result proves or disproves RSA security.",
-        "configuration": {"samples": samples, "factor_bits": bits,
-                          "modulus_bits": 2 * bits},
+        "configuration": {"samples": samples, "factor_bits": bits, "modulus_bits": 2 * bits},
         "elapsed_seconds": elapsed,
         "Y_counts": dict(collections.Counter(r["Y"] for r in rows)),
         "C_counts": dict(collections.Counter(r["C"] for r in rows)),
@@ -72,11 +73,10 @@ def run(samples=300, bits=256, limit=100000):
             f["changed_bits_in_selected_segments"] for f in factors),
         "output_bit_one_frequency": [x / len(factors) for x in bit_ones],
         "selected_position_counts_by_Y": positions_by_layout,
-        "samples": [{k: v for k, v in r.items() if k != "factors"} |
-                    {"factors": [{k: v for k, v in f.items() if k != "output"}
+        "samples": [{"Y": r["Y"], "C": r["C"],
+                     "factors": [{k: v for k, v in f.items() if k != "output"}
                                  for f in r["factors"]]} for r in rows]
     }
-    return report
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
@@ -85,8 +85,10 @@ if __name__ == "__main__":
     p.add_argument("--max-attempts", type=int, default=100000)
     p.add_argument("--output", type=Path, default=Path("distribution-report.json"))
     a = p.parse_args()
-    if a.samples < 1 or a.factor_bits < 64 or a.max_attempts < 1:
+    if not 1 <= a.samples <= 10000 or a.factor_bits < 64 or a.max_attempts < 1:
         p.error("invalid limits")
     result = run(a.samples, a.factor_bits, a.max_attempts)
     a.output.write_text(json.dumps(result, indent=2))
-    print(json.dumps({k: v for k, v in result.items() if k not in ("samples", "output_bit_one_frequency", "selected_position_counts_by_Y")}, indent=2))
+    print(json.dumps({k: v for k, v in result.items()
+                      if k not in ("samples", "output_bit_one_frequency",
+                                   "selected_position_counts_by_Y")}, indent=2))
