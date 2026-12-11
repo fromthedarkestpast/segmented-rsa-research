@@ -51,4 +51,18 @@ An exploratory implementation for reproducibility, correctness testing, distribu
 
 ## Visual documentation
 
-A visual companion explaining the current HKDF-based construction, the distinction from the original cross-prime replacement concept, and the research test roadmap is available in [`docs/segmented-rsa-architecture-and-research-figures.pdf`](docs/segmented-rsa-architecture-and-research-figures.pdf).
+The diagrams below describe the current repository implementation. They are explanatory schematics, not empirical performance results.
+
+### Key-generation pipeline
+
+![Segmented RSA key-generation pipeline](docs/diagrams/pipeline.svg)
+
+### Segment replacement
+
+![Illustrative segmented factor representation](docs/diagrams/segmentation.svg)
+
+### Factor derivation steps
+
+![Factor derivation details](docs/diagrams/derivation-details.svg)
+
+Performance and distribution charts will be added only after reproducible benchmark data has been generated and committed.
