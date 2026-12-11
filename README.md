@@ -49,6 +49,25 @@ Use a maintained cryptographic library's standard RSA key-generation API with OA
 An exploratory implementation for reproducibility, correctness testing, distribution analysis, and performance comparison. No novelty, security, or production-readiness claim is made.
 
 
+## Conventional RSA baseline
+
+The standalone conventional implementation is kept in [Conventional Code/](Conventional%20Code/). It provides a clean baseline for comparison with segmented prime generation and uses the same candidate bit constraints, public exponent, SymPy primality test, and RSA round-trip checks.
+
+### Conventional key-generation pipeline
+
+![Conventional RSA key-generation pipeline](docs/diagrams/conventional-pipeline.svg)
+
+### Conventional prime-search loop
+
+![Conventional RSA prime-search loop](docs/diagrams/conventional-prime-search.svg)
+
+Run the baseline from the repository root:
+
+```bash
+python "Conventional Code/conventional_rsa.py" --samples 100 --factor-bits 256
+```
+
+Its tests are included in the repository's main pytest suite.
 ## Visual documentation
 
 The diagrams below describe the current repository implementation. They are explanatory schematics, not empirical performance results.
