@@ -17,7 +17,6 @@ def test_unselected_segments_are_preserved_except_for_forced_endpoint_bits():
         if index not in selected:
             preserved += width - ((sp ^ out) & mask).bit_count()
         offset += width
-    # The first two bits and least-significant bit are forcibly set by candidate().
     assert preserved >= bits - sum(widths[j] for j in selected) - 3
 
 def test_positions_are_distinct_and_cover_full_eligible_range():
@@ -32,3 +31,8 @@ def test_positions_are_distinct_and_cover_full_eligible_range():
             assert len(chosen) == c
             assert len(set(chosen)) == c
             assert all(0 <= j < y for j in chosen)
+
+def test_y_modulo_six_preimage_counts():
+    counts = [sum(value % 6 == residue for value in range(256))
+              for residue in range(6)]
+    assert counts == [43, 43, 43, 43, 42, 42]
