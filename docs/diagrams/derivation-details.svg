@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">Factor derivation detail</title><desc id="desc">For each factor, HKDF-derived parameters select Y segments and C positions. Counter-specific replacement bits produce candidates, constrained to have top bits set and odd parity, then primality tested.</desc>
+<rect width="1200" height="500" fill="#f7fafc"/><text x="60" y="65" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#17324d">FACTOR DERIVATION — INTERNAL STEPS</text>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#17324d">
+<rect x="60" y="150" width="210" height="105" rx="12" fill="#fff0d9" stroke="#bd7a22" stroke-width="3"/><text x="165" y="190" font-size="22" font-weight="700">HKDF layout</text><text x="165" y="222" font-size="18">Y ∈ {5,…,10}</text>
+<rect x="330" y="150" width="210" height="105" rx="12" fill="#e5f0f7" stroke="#315b78" stroke-width="3"/><text x="435" y="190" font-size="22" font-weight="700">Choose C</text><text x="435" y="222" font-size="18">C ∈ {1, 2}</text>
+<rect x="600" y="150" width="210" height="105" rx="12" fill="#e5f0f7" stroke="#315b78" stroke-width="3"/><text x="705" y="190" font-size="22" font-weight="700">Select positions</text><text x="705" y="222" font-size="18">C distinct of Y</text>
+<rect x="870" y="150" width="270" height="105" rx="12" fill="#e5f0f7" stroke="#315b78" stroke-width="3"/><text x="1005" y="190" font-size="22" font-weight="700">Replace segments</text><text x="1005" y="222" font-size="18">factor + counter labels</text>
+<rect x="235" y="340" width="300" height="100" rx="12" fill="#edf2f6" stroke="#526779" stroke-width="3"/><text x="385" y="378" font-size="21" font-weight="700">Candidate constraints</text><text x="385" y="408" font-size="17">top two bits set · odd</text>
+<rect x="665" y="340" width="300" height="100" rx="12" fill="#e6f3e9" stroke="#36734b" stroke-width="3"/><text x="815" y="378" font-size="21" font-weight="700">Probable-prime test</text><text x="815" y="408" font-size="17">accept or increment counter</text>
+</g>
+<g stroke="#42647d" stroke-width="4" fill="none"><path d="M270 202 H330 M540 202 H600 M810 202 H870 M1005 255 V295 H385 V340 M535 390 H665"/></g>
+<path d="M815 440 V465 H1005 V255" stroke="#36734b" stroke-width="3" fill="none" stroke-dasharray="8 7"/><text x="1005" y="486" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#36734b">repeat search on rejection</text>
+</svg>
