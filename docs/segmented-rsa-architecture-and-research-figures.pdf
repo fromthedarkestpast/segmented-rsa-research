@@ -1,0 +1,135 @@
+%PDF-1.4
+%ASCII-PDF
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 6 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2082 >>
+stream
+0.08 0.15 0.24 rg
+BT /F2 22 Tf 42 790 Td (Segmented RSA - current implementation) Tj ET
+0.18 0.42 0.62 RG
+42 770 m 553 770 l S
+0 0 0 rg
+BT /F1 10 Tf 42 742 Td (Visual companion to the repository README. Research prototype only.) Tj ET
+0.18 0.42 0.62 rg BT /F2 13 Tf 42 725 Td (1. Data flow) Tj ET 0 0 0 rg
+0.91 0.94 0.97 rg 190 665 220 42 re f 0.18 0.42 0.62 RG 190 665 220 42 re S 0 0 0 rg
+BT /F2 10 Tf 198 690 Td (TWO CONVENTIONAL SEED PRIMES) Tj ET BT /F1 8 Tf 198 675 Td (fixed-width encodings: s_p and s_q) Tj ET
+0.89 0.95 0.94 rg 155 607 290 48 re f 0.18 0.42 0.62 RG 155 607 290 48 re S 0 0 0 rg
+BT /F2 10 Tf 163 638 Td (HKDF-SHA-256) Tj ET BT /F1 8 Tf 163 623 Td (derive Y, C, positions and replacement stream) Tj ET
+0.92 0.95 0.98 rg 42 549 235 48 re f 0.18 0.42 0.62 RG 42 549 235 48 re S 0 0 0 rg
+BT /F2 10 Tf 50 580 Td (FACTOR p-prime) Tj ET BT /F1 8 Tf 50 565 Td (segment seed p; replace; search probable prime) Tj ET
+0.92 0.95 0.98 rg 318 491 235 48 re f 0.18 0.42 0.62 RG 318 491 235 48 re S 0 0 0 rg
+BT /F2 10 Tf 326 522 Td (FACTOR q-prime) Tj ET BT /F1 8 Tf 326 507 Td (segment seed q; replace; search probable prime) Tj ET
+1 0.96 0.88 rg 190 439 220 42 re f 0.18 0.42 0.62 RG 190 439 220 42 re S 0 0 0 rg
+BT /F2 10 Tf 198 464 Td (CONVENTIONAL RSA MODULUS) Tj ET BT /F1 8 Tf 198 449 Td (N = p-prime x q-prime) Tj ET
+0.18 0.42 0.62 rg BT /F2 13 Tf 42 424 Td (2. Parameter derivation) Tj ET 0 0 0 rg
+BT /F1 10 Tf 42 401 Td (Y = 5, 6, 7, 8, 9 or 10 segments) Tj ET
+BT /F1 10 Tf 42 384 Td (C = 1 or 2 distinct replacement positions per factor) Tj ET
+BT /F1 10 Tf 42 367 Td (Positions are selected from the full segment range; first and last are eligible.) Tj ET
+BT /F1 10 Tf 42 350 Td (Each seed is split into balanced segments; no bits are dropped.) Tj ET
+BT /F1 10 Tf 42 333 Td (Replacement bits are factor- and attempt-specific HKDF output.) Tj ET
+BT /F1 9 Tf 42 316 Td (Candidate constraints: top two bits set, odd parity, gcd\(65537, candidate-1\)=1, probable-prime test.) Tj ET
+BT /F1 7 Tf 42 25 Td (SEGMENTED RSA RESEARCH | Architecture note | 12 Dec 2026) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2845 >>
+stream
+0.08 0.15 0.24 rg
+BT /F2 22 Tf 42 790 Td (Original concept vs repository implementation) Tj ET
+0.18 0.42 0.62 RG
+42 770 m 553 770 l S
+0 0 0 rg
+BT /F1 10 Tf 42 742 Td (The broad foundation remains, but the replacement mechanism differs.) Tj ET
+0.18 0.42 0.62 rg BT /F2 13 Tf 42 725 Td (3. Comparison table) Tj ET 0 0 0 rg
+0.94 0.96 0.98 rg 42 678 511 25 re f 0.8 0.85 0.9 RG 42 678 511 25 re S 0 0 0 rg BT /F1 8 Tf 48 687 Td (DIMENSION                         ORIGINAL CONCEPT                 CURRENT REPOSITORY) Tj ET
+0.94 0.96 0.98 rg 42 648 511 25 re f 0.8 0.85 0.9 RG 42 648 511 25 re S 0 0 0 rg BT /F1 8 Tf 48 657 Td (Seed inputs                       Two seed primes                    Two seed primes) Tj ET
+0.94 0.96 0.98 rg 42 618 511 25 re f 0.8 0.85 0.9 RG 42 618 511 25 re S 0 0 0 rg BT /F1 8 Tf 48 627 Td (Segmentation                      Yes                                Yes) Tj ET
+0.94 0.96 0.98 rg 42 588 511 25 re f 0.8 0.85 0.9 RG 42 588 511 25 re S 0 0 0 rg BT /F1 8 Tf 48 597 Td (Replacement source                Other seed prime                   HKDF-derived bits) Tj ET
+0.94 0.96 0.98 rg 42 558 511 25 re f 0.8 0.85 0.9 RG 42 558 511 25 re S 0 0 0 rg BT /F1 8 Tf 48 567 Td (Other seed influence              Direct replacement source          Indirect HKDF input) Tj ET
+0.94 0.96 0.98 rg 42 528 511 25 re f 0.8 0.85 0.9 RG 42 528 511 25 re S 0 0 0 rg BT /F1 8 Tf 48 537 Td (Final RSA factors                 Derived prime candidates           First accepted prime per stream) Tj ET
+0.94 0.96 0.98 rg 42 498 511 25 re f 0.8 0.85 0.9 RG 42 498 511 25 re S 0 0 0 rg BT /F1 8 Tf 48 507 Td (RSA arithmetic                    Conventional                       Conventional) Tj ET
+0.18 0.42 0.62 rg BT /F2 13 Tf 42 492 Td (4. Segment illustration \(schematic\)) Tj ET 0 0 0 rg
+BT /F1 10 Tf 42 469 Td (Seed bitstring:  [ S1 ][ S2 ][ S3 ][ S4 ][ S5 ][ S6 ][ S7 ]) Tj ET
+BT /F1 10 Tf 42 452 Td (Example values:  [10110][01101][11000][10111][00101][11100][01011]) Tj ET
+BT /F1 10 Tf 42 435 Td (Selected slots:          ^                         ^) Tj ET
+BT /F1 10 Tf 42 418 Td (Replacement:             [HKDF-derived bits]       [HKDF-derived bits]) Tj ET
+BT /F1 10 Tf 42 401 Td (This seven-slot picture is illustrative only, not a generated key.) Tj ET
+0.18 0.42 0.62 rg BT /F2 13 Tf 42 384 Td (Engineering interpretation) Tj ET 0 0 0 rg
+BT /F1 10 Tf 42 361 Td (The current code uses HKDF output as replacement material. Both seeds influence) Tj ET
+BT /F1 10 Tf 42 344 Td (that output, but the other seed is not copied directly into the replaced slots.) Tj ET
+BT /F1 10 Tf 42 327 Td (Keep direct cross-prime replacement as a separate variant rather than silently) Tj ET
+BT /F1 10 Tf 42 310 Td (changing the current HKDF implementation.) Tj ET
+BT /F1 7 Tf 42 25 Td (SEGMENTED RSA RESEARCH | Architecture note | 12 Dec 2026) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2672 >>
+stream
+0.08 0.15 0.24 rg
+BT /F2 22 Tf 42 790 Td (Research figures and interpretation) Tj ET
+0.18 0.42 0.62 RG
+42 770 m 553 770 l S
+0 0 0 rg
+BT /F1 10 Tf 42 742 Td (The repository currently contains a test plan, not saved empirical graph data.) Tj ET
+0.18 0.42 0.62 rg BT /F2 13 Tf 42 725 Td (5. Research roadmap \(sequence, not progress percentages\)) Tj ET 0 0 0 rg
+0.89 0.95 0.94 rg 42 673 511 34 re f 0.18 0.42 0.62 RG 42 673 511 34 re S 0 0 0 rg
+BT /F2 10 Tf 50 690 Td (1  BASELINE PIPELINE) Tj ET BT /F1 8 Tf 50 675 Td (pytest + small diagnostic smoke test) Tj ET
+0.92 0.95 0.98 rg 42 629 511 34 re f 0.18 0.42 0.62 RG 42 629 511 34 re S 0 0 0 rg
+BT /F2 10 Tf 50 646 Td (2  DISTRIBUTION AND BIAS) Tj ET BT /F1 8 Tf 50 631 Td (1,000+ samples; compare conventional-prime controls) Tj ET
+0.92 0.95 0.98 rg 42 585 511 34 re f 0.18 0.42 0.62 RG 42 585 511 34 re S 0 0 0 rg
+BT /F2 10 Tf 50 602 Td (3  DETERMINISM / INTEGRITY) Tj ET BT /F1 8 Tf 50 587 Td (known-answer vectors and fault injection) Tj ET
+1 0.96 0.88 rg 42 541 511 34 re f 0.18 0.42 0.62 RG 42 541 511 34 re S 0 0 0 rg
+BT /F2 10 Tf 50 558 Td (4  SEED / OUTPUT RELATIONSHIP) Tj ET BT /F1 8 Tf 50 543 Td (preserved bits, correlations and partial-known-bits attack surface) Tj ET
+1 0.96 0.88 rg 42 497 511 34 re f 0.18 0.42 0.62 RG 42 497 511 34 re S 0 0 0 rg
+BT /F2 10 Tf 50 514 Td (5  ORIGINAL CROSS-PRIME VARIANT) Tj ET BT /F1 8 Tf 50 499 Td (implement independently and compare against HKDF variant) Tj ET
+0.92 0.95 0.98 rg 42 453 511 34 re f 0.18 0.42 0.62 RG 42 453 511 34 re S 0 0 0 rg
+BT /F2 10 Tf 50 470 Td (6  FUNCTIONALITY / PERFORMANCE) Tj ET BT /F1 8 Tf 50 455 Td (RSA checks, repeated benchmarks and attempt counts) Tj ET
+0.98 0.91 0.90 rg 42 409 511 34 re f 0.18 0.42 0.62 RG 42 409 511 34 re S 0 0 0 rg
+BT /F2 10 Tf 50 426 Td (7  TOY-SCALE ATTACK EXPERIMENTS) Tj ET BT /F1 8 Tf 50 411 Td (controlled factoring tests; no extrapolation to RSA-2048) Tj ET
+0.18 0.42 0.62 rg BT /F2 13 Tf 42 394 Td (6. Important limitations) Tj ET 0 0 0 rg
+BT /F1 10 Tf 42 371 Td (No benchmark curves or empirical distribution plots were present in the repository) Tj ET
+BT /F1 10 Tf 42 354 Td (when inspected. This document therefore uses explanatory diagrams and a roadmap, not) Tj ET
+BT /F1 10 Tf 42 337 Td (invented measurements. Add measured plots only after reproducible data is generated.) Tj ET
+BT /F1 10 Tf 42 320 Td (No security advantage is established. Primality and round-trip tests do not prove) Tj ET
+BT /F1 10 Tf 42 303 Td (factoring resistance or cryptographic equivalence. Research only; do not use in production.) Tj ET
+BT /F1 7 Tf 42 25 Td (SEGMENTED RSA RESEARCH | Architecture note | 12 Dec 2026) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000020 00000 n 
+0000000069 00000 n 
+0000000138 00000 n 
+0000000208 00000 n 
+0000000283 00000 n 
+0000000419 00000 n 
+0000002553 00000 n 
+0000002689 00000 n 
+0000005586 00000 n 
+0000005723 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+8448
+%%EOF
