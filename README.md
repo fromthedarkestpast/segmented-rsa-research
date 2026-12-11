@@ -1,2 +1,49 @@
-# segmented-rsa-research
-At RSA2048 crisis, humanity of 11.12.2026 is forced to seek for salvation in form of the race for better code, praying on free GPT limitations. I tried modifying the private key, where two primes also are used to generate another prime, generate No of segments and which (odd or even) segment is replaced by the other prime. Rest is so far convention
+# Unrestricted Segmented RSA Prime-Generation Experiment
+
+**Research prototype only. Do not use for real encryption, signatures, or production key generation.**
+
+## Research question
+
+Can a deterministic segmentation-and-replacement procedure, seeded by two independently generated secret primes, produce valid RSA factors in a reproducible way?
+
+This is a custom **RSA key-generation experiment**, not a new RSA encryption algorithm. The resulting public-key arithmetic is ordinary two-prime RSA.
+
+## Construction
+
+For factor size b, generate two conventional random seed primes s_p and s_q. Combine their fixed-width encodings as secret input to HKDF-SHA-256. Derive:
+
+- Y in {5, 6, ..., 10}, the number of segments;
+- C in {1, 2}, the number of segments to replace;
+- C distinct segment positions for each factor, selected from the complete range. The first and last segments are eligible.
+
+Partition each seed's b-bit representation into Y balanced segments. Remainder bits are distributed among the first segments; no bits are dropped. For each attempt counter, derive replacement bits with a factor-specific, counter-specific HKDF label and replace the selected segments. Then set the top two bits and least-significant bit, reject candidates where gcd(65537, n-1) != 1, and run a probable-prime test. The first accepted output prime is used as the RSA factor. Multiply the two output factors to form the modulus.
+
+**The seed primes are not the RSA factors.** Reconstructing the private key requires retaining both seed primes and using the identical algorithm version and parameters.
+
+## Run
+
+Python 3.10+.
+
+```bash
+python -m pip install -r requirements-dev.txt
+pytest -q
+python segmented_rsa_unrestricted.py --samples 100 --factor-bits 256
+```
+
+For a 2048-bit modulus smoke test, use `--factor-bits 1024`. Large runs may take time.
+
+## Interpretation and limitations
+
+- The method has no demonstrated security advantage over standard RSA key generation.
+- It performs seed-prime generation **and** a second prime search, so additional work is expected.
+- The output distribution has not been shown to be uniform or cryptographically equivalent to standard RSA prime generation.
+- The seed/output relationship and fixed-bit structure require cryptanalysis; primality and RSA round-trip tests do not establish security.
+- SymPy probable-prime testing and Python big integers are not production cryptographic components and are not constant-time.
+- Deterministic regeneration does not add entropy or increase RSA security strength.
+- Seed primes are secret key material. Loss prevents reconstruction; disclosure compromises the derived private key.
+
+Use a maintained cryptographic library's standard RSA key-generation API with OAEP or PSS for real applications.
+
+## Research status
+
+An exploratory implementation for reproducibility, correctness testing, distribution analysis, and performance comparison. No novelty, security, or production-readiness claim is made.
