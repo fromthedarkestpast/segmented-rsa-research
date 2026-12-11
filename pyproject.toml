@@ -1,0 +1,9 @@
+[project]
+name = "segmented-rsa-research"
+version = "0.1.0"
+description = "Experimental deterministic segmented RSA prime generation study"
+requires-python = ">=3.10"
+dependencies = ["sympy>=1.12"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
