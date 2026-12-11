@@ -1,85 +1,99 @@
 SEGMENTED RSA RESEARCH — NEXT TEST PLAN
-Version: 2026-12-12
+Updated: 2026-12-12
 
-GOAL
-Evaluate the current HKDF-replacement prototype without conflating empirical
-statistics, implementation integrity, and RSA factoring security. Keep the
-original cross-prime segment-replacement idea as a separate variant.
+SCOPE
+Current implementation is the HKDF-derived replacement variant. The original
+cross-prime segment-copy/replacement idea remains a separate future variant.
+Do not infer RSA factoring security from statistics about secret factors.
 
-TEST 1 — REPRODUCIBLE BASELINE (CURRENT)
-- Run the full pytest suite in GitHub Actions.
-- Run the distribution diagnostic at 50 samples and 128-bit factors.
-- Preserve the JSON report as a CI artifact.
-- Treat this small run as a pipeline/smoke test, not a statistical conclusion.
-PASS: tests and diagnostic finish; report artifact is produced.
+COMPLETED
 
-TEST 2 — DISTRIBUTION AND BIAS
-- Run at least 1,000 independent key-generation samples at 256-bit factors.
-- Compare segmented outputs with conventional random probable primes at the
-  same factor size.
-- Measure Y and C frequencies, position frequencies conditional on Y,
-  per-bit frequencies, Hamming distances, segment preservation, and prime
-  search attempts.
-- Report confidence intervals and correct for multiple comparisons.
-- Check modulo-reduction bias in Y selection (Y = 5 + byte mod 6).
-PASS: no unexplained deviation beyond the predeclared statistical thresholds.
-NOTE: passing does not prove cryptographic uniformity.
+1. CI BASELINE
+- GitHub Actions run 48894911017: 7 tests passed; 50-sample smoke diagnostic
+  completed and JSON artifact uploaded.
 
-TEST 3 — DETERMINISM / INTEGRITY
-- Define a canonical, versioned input/output transcript for a generated key.
-- Regenerate from the same seeds and parameters on independent runs.
-- Inject single-bit faults into each seed, derived Y/C, segment positions,
-  replacement stream, candidate prime, and RSA arithmetic.
-- Verify that an independent checker detects altered transcripts and invalid
-  RSA relationships.
-- Distinguish accidental-fault detection from adversarial tamper resistance.
-PASS: every injected fault in the defined fault model is detected; known-answer
-vectors agree across independent implementations.
+2. COMPARATIVE DISTRIBUTION RUN
+- GitHub Actions run 48898663466: 13 tests passed; 1,000 samples, 256-bit
+  factors, 512-bit moduli; conventional prime controls included.
+- A later review found the Y modulo-six expected preimage counts were
+  documented incorrectly in that run. The diagnostic was corrected and a
+  regression test added.
+- Corrected run 48899244452: 14 tests passed; 1,000 samples, 256-bit factors.
+- Corrected Y expected probabilities: Y=5..8 each 43/256; Y=9..10 each
+  42/256. Observed Y counts: 167, 164, 171, 158, 169, 171.
+- Pearson chi-square against that exact Y mapping: p approximately 0.946.
+- C counts: 474 and 526; 50/50 chi-square p approximately 0.100.
+- Mean per-bit one-frequency excluding forced bits: segmented 50.029%;
+  conventional 49.873%. Largest single-position comparison z-score was
+  approximately 3.10 across 253 bit positions; treat this as exploratory,
+  not a confirmed anomaly, pending multiple-comparison correction and
+  larger samples.
+- Median prime-search attempts: 64 for both methods.
+- Median seed/output Hamming distance: 25 bits.
+- Median preserved bits in unselected segments: 205 bits.
+- Median changed bits in selected segments: 25 bits.
+- Runtime approximately 14.4 seconds.
+- These results show strong seed/output structure, not added factoring
+  resistance. They do not prove uniformity or security.
 
-TEST 4 — SEED / OUTPUT RELATIONSHIP
-- Quantify known-bit structure and correlations between each seed and output
-  factor over large samples.
-- Determine whether selected replacement segments actually change and whether
-  unselected segments remain invariant, accounting for forced endpoint bits.
-- Evaluate whether the factor structure creates a practical partial-known-bits
-  attack surface. Use toy sizes first; investigate lattice/Coppersmith methods
-  with a specialist implementation before drawing conclusions.
-PASS: publish reproducible measurements and attack/no-attack limits. Do not
-interpret preserved-bit percentage as a security percentage.
+3. INITIAL INTEGRITY / FAULT-INJECTION CHECKS
+- Added a transcript consistency checker and mutation tests for seed values,
+  Y/C metadata, segment positions, attempt counters, factors, modulus, and d.
+- Corrected CI run includes these tests: 14 total passed.
+- Important limitation: verifier shares candidate-generation code with the
+  implementation. This tests deterministic consistency and catches tested
+  corruption, but is NOT an independent implementation, a MAC, or proof of
+  machine integrity.
 
-TEST 5 — ORIGINAL CROSS-PRIME VARIANT
-- Implement as a separate, explicitly named variant; do not overwrite the
-  current HKDF-replacement implementation.
-- Specify exact bit direction, segment mapping, collision handling, and
-  endpoint behavior.
-- Re-run Tests 1–4 independently for both variants.
-PASS: variants are reproducible and results are directly comparable.
+NEXT PRIORITIES
 
-TEST 6 — RSA FUNCTIONALITY / PERFORMANCE
-- Verify p and q are distinct probable primes, N has the intended bit length,
-  gcd(e, lambda(N)) = 1, and encrypt/decrypt round trips pass.
-- Benchmark conventional and segmented generation at matching sizes with
-  repeated trials; report median, spread, and attempt counts.
-PASS: no functional failures; performance overhead is measured rather than
-assumed.
+TEST A — INDEPENDENT INTEGRITY VERIFIER
+- Write a second implementation that does not import candidate(), layout(),
+  positions(), or other generation routines.
+- Define canonical serialization and versioned known-answer test vectors.
+- Compare regenerated factors, N, lambda(N), and RSA round trips.
+- Inject faults into serialized bytes, seeds, derived layout, replacement
+  stream, candidate index, p/q, N, and d.
+- Test accidental corruption separately from adversarial transcript rewriting.
+PASS: independent implementation agrees on known-answer vectors and detects
+all defined single-fault mutations.
 
-TEST 7 — SMALL-SCALE ATTACK EXPERIMENTS
-- Generate toy moduli (e.g. 64–256-bit factors) for controlled factoring tests.
-- Compare factoring effort against conventional RSA controls of the same size.
-- Record methods, parameters, hardware, and runtimes.
-PASS: results are reproducible; do not extrapolate toy factoring results to
-RSA-2048 security.
+TEST B — PARTIAL-KNOWN-BITS CRYPTANALYSIS
+- Model the output factor as known seed bits plus unknown replacement bits.
+- Begin with toy factor sizes and a documented attack model.
+- Test whether the known-bit structure can recover a factor using lattice /
+  Coppersmith techniques; do not infer success or failure from bit counts.
+- Compare with conventional RSA controls of identical size.
+PASS: reproducible attack limits and scripts; no extrapolation to RSA-2048.
 
-ORDER / PRIORITY
-1. Complete Test 1 and inspect the CI artifact.
-2. Run Test 2 with larger samples and a conventional-prime control.
-3. Specify and implement the independent integrity checker, then Test 3.
-4. Only then attempt structured partial-known-bits cryptanalysis (Test 4).
-5. Preserve and test the original cross-prime concept as a separate variant.
-6. Run comparative performance and toy factoring experiments.
+TEST C — ORIGINAL CROSS-PRIME VARIANT
+- Specify exact replacement direction, segment mapping, collision handling,
+  endpoint behavior, and whether source segments are copied or transformed.
+- Implement separately; preserve the HKDF variant unchanged.
+- Run the same functional, distribution, integrity, and cryptanalysis tests.
+PASS: direct, reproducible comparison between both constructions.
 
-SAFETY / CLAIMS
-Research only. This prototype is not suitable for production cryptography.
-Statistical tests cannot establish factoring hardness. Deterministic replay is
-not proof that the machine or code is trustworthy; independent verification,
-known-answer vectors, and explicit fault injection are required.
+TEST D — SCALE AND PERFORMANCE
+- Repeat at 512-bit and 1024-bit factor sizes after the small tests stabilize.
+- Measure median, quartiles, maximum attempts, and total key-generation time
+  over repeated trials.
+- Verify p != q, primality, modulus bit length, gcd(e,lambda(N))=1, and
+  RSA round trips.
+PASS: reproducible benchmark report; no unsupported performance/security
+claims.
+
+TEST E — CONTROLLED FACTORING EXPERIMENTS
+- Generate toy moduli (64–256-bit factors) for factoring comparisons.
+- Use the same factoring tools and hardware for segmented and conventional
+  controls.
+- Record method, parameters, runtime, and success/failure.
+PASS: reproducible toy-scale results only.
+
+CLAIMS / LIMITATIONS
+- Retaining 205 seed bits is not 205 bits of additional security; it is a
+  substantial structural relationship that may aid attacks if a factor is
+  exposed or partially recovered.
+- Similar bit frequencies do not prove a uniform prime distribution.
+- A deterministic self-check is not proof of correct execution. Independent
+  code, known-answer vectors, and explicit fault models are required.
+- Research only; do not use this construction for production cryptography.
