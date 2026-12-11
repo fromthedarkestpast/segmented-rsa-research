@@ -47,3 +47,8 @@ Use a maintained cryptographic library's standard RSA key-generation API with OA
 ## Research status
 
 An exploratory implementation for reproducibility, correctness testing, distribution analysis, and performance comparison. No novelty, security, or production-readiness claim is made.
+
+
+## Visual documentation
+
+A visual companion explaining the current HKDF-based construction, the distinction from the original cross-prime replacement concept, and the research test roadmap is available in [`docs/segmented-rsa-architecture-and-research-figures.pdf`](docs/segmented-rsa-architecture-and-research-figures.pdf).
