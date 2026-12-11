@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Segmented RSA key-generation pipeline</title><desc id="desc">Two seed primes feed HKDF-SHA-256. Factor-specific derivation creates segmented candidates for p and q. Accepted primes form a conventional RSA modulus.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#42647d"/></marker></defs>
+<rect width="1200" height="760" fill="#f7fafc"/><text x="60" y="65" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#17324d">SEGMENTED RSA — KEY-GENERATION PIPELINE</text>
+<text x="60" y="98" font-family="Arial,sans-serif" font-size="17" fill="#526779">Current repository implementation · research prototype only</text>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#17324d">
+<rect x="110" y="150" width="360" height="92" rx="14" fill="#e5f0f7" stroke="#315b78" stroke-width="3"/><text x="290" y="188" font-size="23" font-weight="700">Seed prime sₚ</text><text x="290" y="218" font-size="17">fixed-width secret encoding</text>
+<rect x="730" y="150" width="360" height="92" rx="14" fill="#e5f0f7" stroke="#315b78" stroke-width="3"/><text x="910" y="188" font-size="23" font-weight="700">Seed prime sᵩ</text><text x="910" y="218" font-size="17">fixed-width secret encoding</text>
+<rect x="350" y="315" width="500" height="112" rx="14" fill="#fff0d9" stroke="#bd7a22" stroke-width="3"/><text x="600" y="357" font-size="25" font-weight="700">HKDF-SHA-256</text><text x="600" y="390" font-size="18">joint input from both seed encodings</text>
+<rect x="75" y="505" width="470" height="112" rx="14" fill="#e8f2f8" stroke="#315b78" stroke-width="3"/><text x="310" y="548" font-size="24" font-weight="700">Derive factor p</text><text x="310" y="582" font-size="17">Y, C, positions, replacement bits → prime search</text>
+<rect x="655" y="505" width="470" height="112" rx="14" fill="#e8f2f8" stroke="#315b78" stroke-width="3"/><text x="890" y="548" font-size="24" font-weight="700">Derive factor q</text><text x="890" y="582" font-size="17">Y, C, positions, replacement bits → prime search</text>
+<rect x="350" y="665" width="500" height="70" rx="14" fill="#e6f3e9" stroke="#36734b" stroke-width="3"/><text x="600" y="695" font-size="22" font-weight="700">Conventional RSA key construction</text><text x="600" y="720" font-size="16">n = p × q · compute private exponent d</text>
+</g>
+<g stroke="#42647d" stroke-width="4" fill="none" marker-end="url(#arrow)"><path d="M290 242 L470 315"/><path d="M910 242 L730 315"/><path d="M475 427 L310 505"/><path d="M725 427 L890 505"/><path d="M310 617 L475 665"/><path d="M890 617 L725 665"/></g>
+</svg>
