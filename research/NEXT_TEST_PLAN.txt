@@ -57,7 +57,14 @@ COMPLETED
 - Fixed: small-size window exhaustion (about 1.3% of 64-bit seed pairs) made a
   test helper flaky (about 3% of CI runs) and could abort a run; make_key now
   regenerates seeds with a bounded retry.
-- Added RFC 5869 known-answer tests for hkdf(). Suite: 27 tests.
+- Added RFC 5869 known-answer tests for hkdf().
+- Test A, first part done: research/integrity/independent_derivation.py re-derives
+  layout, positions, attempts and both factors using only hashlib/hmac and its own
+  primality test, written from the spec. It matches the generator on 160 random keys
+  (64-256 bit) and on 5 versioned known-answer vectors (vectors/v1.json). Same author
+  and same spec, so a shared misreading would not be caught. Still open: canonical
+  serialization of whole transcripts, byte-level fault injection, adversarial rewrites.
+  Suite: 30 tests.
 
 NEXT PRIORITIES
 
