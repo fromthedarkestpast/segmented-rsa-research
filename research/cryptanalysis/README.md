@@ -23,6 +23,16 @@ For a more relevant RSA-2048 sample, use `--factor-bits 1024`; this will take lo
 - Number of unchanged bits in unselected segments.
 - Per-bit output-one frequency.
 
+## Exact and attack-model scripts
+
+```bash
+python research/cryptanalysis/toy_exact_marginal.py --bits 16
+python -m pytest -q research/cryptanalysis
+```
+
+- `toy_exact_marginal.py`: exact output distribution of one factor at toy sizes, by brute-force enumeration (no sampling).
+- `seed_leak_attack.py`: toy brute-force recovery of a factor from N and one leaked seed. Toy scale only; RSA-size analysis would need lattice methods, which are not implemented here.
+
 ## Interpretation and limitations
 
 The construction deliberately retains every unselected seed segment. Therefore the output factor is strongly related to its secret seed. The report quantifies this relationship; it does not show that an attacker can recover the seed or factor the public modulus.

@@ -1,0 +1,36 @@
+---
+name: maintain-segmented-rsa-repo
+description: Repository housekeeping for the segmented RSA project, covering layout, CI, diagrams, docs consistency and commit checks. Use when committing, opening a pull request, editing CI, or reconciling docs with code.
+---
+
+# Maintain the repository
+
+## Layout
+
+- `segmented_rsa_unrestricted.py`: generator, CLI, `make_key`.
+- `Conventional Code/conventional_rsa.py`: baseline. `tests/test_conventional_rsa.py` is the copy
+  pytest runs. `Conventional Code/tests/test_conventional_rsa.py` is a near-duplicate that
+  `pyproject.toml` does not collect; keep them in sync or remove one.
+- `research/cryptanalysis/`: diagnostics, exact toy distribution, seed-leak attack and tests.
+- `research/integrity/`: verifier and fault-injection tests.
+- `research/ASSESSMENT.md`, `research/NEXT_TEST_PLAN.txt`: current findings and plan.
+- `docs/diagrams/*.svg`, `docs/*.pdf`: describe the implementation; update them if the
+  algorithm changes.
+
+## Before committing
+
+1. `python -m pytest -q`, and the 30-run flake loop if randomness is involved (`run-research-battery`).
+2. If the candidate derivation changed, change the salt version label and the known-answer tests.
+3. Update `research/ASSESSMENT.md` or `NEXT_TEST_PLAN.txt` when a result changes.
+4. Check README statements still match the code (segment eligibility, constraints, commands).
+5. Never commit real keys or seed primes (`SECURITY.md`). Results files are git-ignored at the root.
+
+## CI
+
+`.github/workflows/tests.yml` runs pytest on Python 3.11 and the 1000-sample distribution
+diagnostic, then uploads the JSON. A change that can make either flaky needs the flake loop.
+
+## Branches and pull requests
+
+Work on a branch named `claude/<topic>` or similar, keep commits logically separate (fix,
+experiment, docs), and describe in the pull request what was measured and what was not.
