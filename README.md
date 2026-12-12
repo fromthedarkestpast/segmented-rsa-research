@@ -48,6 +48,8 @@ Use a maintained cryptographic library's standard RSA key-generation API with OA
 
 An exploratory implementation for reproducibility, correctness testing, distribution analysis, and performance comparison. No novelty, security, or production-readiness claim is made.
 
+**Versions:** `0.1.0` is the original state of this repository (tag `v0.1.0`). Fixes, analysis and tests made since belong to `0.1.1`; see [CHANGELOG.md](CHANGELOG.md).
+
 See [research/ASSESSMENT.md](research/ASSESSMENT.md) for the current security and novelty assessment: the construction is not more secure than standard RSA key generation, its output factor is exactly uniform over reachable primes in the ideal model, and a leaked seed exposes its factor.
 
 
