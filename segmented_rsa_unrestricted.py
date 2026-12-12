@@ -7,6 +7,7 @@ from sympy import isprime
 
 E = 65537
 SALT = b"segmented-rsa-unrestricted-v1"
+MAX_SEED_REGENERATIONS = 20
 
 def hkdf(ikm: bytes, info: bytes, length: int) -> bytes:
     if not 0 <= length <= 255 * 32:
@@ -71,23 +72,32 @@ def make_key(bits, segmented, limit):
         while p==q: q,more,dt=search_prime(bits,limit); aq+=more; tq+=dt
         y=c=None; pos=None; replay=None
     else:
-        sp,asp,tsp=search_prime(bits,limit); sq,asq,tsq=search_prime(bits,limit)
-        while sp==sq: sq,more,dt=search_prime(bits,limit); asq+=more; tsq+=dt
-        master=encode_seeds([sp,sq],bits); y,c,widths=layout(master,bits)
-        pos=[positions(master,k,y,c) for k in range(2)]
-        p,ap,tp=segmented_prime(sp,bits,widths,pos[0],master,0,limit)
-        q,aq,tq=segmented_prime(sq,bits,widths,pos[1],master,1,limit)
+        regenerations=0
+        while True:
+            sp,asp,tsp=search_prime(bits,limit); sq,asq,tsq=search_prime(bits,limit)
+            while sp==sq: sq,more,dt=search_prime(bits,limit); asq+=more; tsq+=dt
+            master=encode_seeds([sp,sq],bits); y,c,widths=layout(master,bits)
+            pos=[positions(master,k,y,c) for k in range(2)]
+            try:
+                p,ap,tp=segmented_prime(sp,bits,widths,pos[0],master,0,limit)
+                q,aq,tq=segmented_prime(sq,bits,widths,pos[1],master,1,limit)
+                break
+            except RuntimeError:
+                # At small factor sizes with large Y and C=1 the replacement window
+                # can hold no acceptable prime (about 1% of keys at 64-bit factors).
+                # Draw fresh seeds instead of aborting the whole run.
+                regenerations+=1
+                if regenerations>MAX_SEED_REGENERATIONS: raise
         replay=(candidate(sp,bits,widths,pos[0],master,0,ap-1)==p and
                 candidate(sq,bits,widths,pos[1],master,1,aq-1)==q)
         if p==q: raise RuntimeError("output factors collided")
-        asp,asq=asp,asq
     n=p*q; lam=math.lcm(p-1,q-1); d=pow(E,-1,lam)
     if n.bit_length()!=2*bits or not roundtrip(n,d): raise AssertionError("RSA check failed")
     row={"method":"segmented_unrestricted" if segmented else "conventional",
          "elapsed_seconds":time.perf_counter()-t,"factor_bits":[p.bit_length(),q.bit_length()],
          "modulus_bits":n.bit_length(),"attempts":[ap,aq],"rsa_roundtrip":True,
          "Y":y,"C":c,"positions":pos,"deterministic_replay":replay}
-    if segmented: row["seed_attempts"]=[asp,asq]
+    if segmented: row["seed_attempts"]=[asp,asq]; row["seed_regenerations"]=regenerations
     return row
 
 def main():
