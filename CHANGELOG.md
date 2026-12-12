@@ -29,6 +29,20 @@ unchanged, so keys derived from the same seeds are identical to 0.1.0.
 - `research/ASSESSMENT.md`: security and novelty assessment.
 - RFC 5869 known-answer tests for `hkdf()`; robustness and version tests.
 - Repository skills under `.claude/skills/`.
+- `segmented_rsa_keys.py`: `SegmentedRSAKey` class (`generate`, `from_seeds`, `verify`, `to_json`,
+  `public_json`) over the unchanged derivation, plus a strict canonical transcript format.
+  `repr` never shows secrets.
+- `research/integrity/strict_verify.py`: strict verification command with exit codes
+  (0 ok, 1 failed, 2 bad input). Adds a canonical-`d` check, bool/float/duplicate-key rejection,
+  independent re-derivation, and FIPS-style bounds on |p-q| and d for bits >= 256.
+- `research/integrity/fault_sweep.py`: byte-level fault injection (substitution, deletion,
+  truncation of every position); about 12,800 mutations over 64/128/256-bit transcripts, none accepted.
+- `research/integrity/full_check.py`: one command running every integrity and security check;
+  wired into CI.
+- Verified that the original 0.1.0 generator reproduces all known-answer vectors, so the
+  derivation is unchanged.
+- `strict_check` rejects bool, float and string values for numeric fields when called directly
+  (found by `full_check.py`: `C=True` passed because `True == 1`).
 
 ### Changed
 - `research/NEXT_TEST_PLAN.txt`, README files and `pyproject.toml` (version 0.1.1).

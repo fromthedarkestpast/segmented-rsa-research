@@ -17,6 +17,22 @@ of machine integrity, or protection against an attacker able to rewrite both
 the transcript and verifier. A truly independent verifier and authenticated
 transcript are future work.
 
+## Strict verification command (0.1.1)
+
+```bash
+python research/integrity/strict_verify.py transcript.json   # exit 0 ok, 1 failed, 2 bad input
+python research/integrity/full_check.py                       # everything, about 30 s; --quick for a short run
+```
+
+Create a transcript with `SegmentedRSAKey.generate(1024).to_json()`. **A transcript contains the
+seeds, p, q and d: treat the file like a private key** and never commit it. The strict command
+requires canonical parsing, shared-code consistency, an independent re-derivation, canonical `d`,
+and (for 256+ bit factors) FIPS-style bounds on |p-q| and d.
+
+It checks consistency and canonicality, not provenance: anyone can produce a self-consistent
+transcript for keys they generated. Authenticating a transcript needs a MAC or signature, which
+is not provided.
+
 ## Independent derivation and known-answer vectors
 
 `independent_derivation.py` is a second implementation of the v1 derivation. It imports

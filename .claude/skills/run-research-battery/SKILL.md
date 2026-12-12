@@ -19,6 +19,8 @@ From the repo root (Python 3.10+, `python -m pip install -r requirements-dev.txt
 5. **Key-generation run.** `python segmented_rsa_unrestricted.py --samples 100 --factor-bits 256`
    writes `results.json` and `results.csv` into the current directory. Run it outside the
    repo (or at the root, where both are git-ignored). Summarize with the `benchmark-keygen` skill.
+6. **Full integrity and security check.** `python research/integrity/full_check.py` (about 30 s, exit 0 only
+   if every step passes; `--quick` for a short run). Run it before every commit that touches code.
 
 ## Interpreting results
 
