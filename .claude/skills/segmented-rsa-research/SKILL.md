@@ -34,3 +34,14 @@ primes in the ideal model (toy-size enumeration); a leaked seed recovers a facto
 Not established: any security advantage, RSA-size attacks, the cross-prime variant.
 Do not infer factoring security from statistics about secret factors. Update
 `research/ASSESSMENT.md` when a result changes.
+
+## Related skills
+
+- `run-research-battery`: test suite, flake loop, diagnostics, how to read the numbers.
+- `benchmark-keygen`: timing and attempt statistics (Test D), with a summarizer script.
+- `audit-security-claim`: checklist and wording for any security or novelty statement.
+- `write-independent-verifier`: derivation spec and plan for a second implementation (Test A).
+- `partial-key-exposure-experiments`: seed-leak and lattice experiments at toy size (Test B).
+- `cross-prime-variant`: spec and battery for the original cross-prime idea (Test C).
+- `toy-factoring-controls`: matched factoring comparisons (Test E).
+- `maintain-segmented-rsa-repo`: layout, CI, docs consistency, commit checks.
