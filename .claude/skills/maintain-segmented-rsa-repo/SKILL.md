@@ -34,3 +34,14 @@ diagnostic, then uploads the JSON. A change that can make either flaky needs the
 
 Work on a branch named `claude/<topic>` or similar, keep commits logically separate (fix,
 experiment, docs), and describe in the pull request what was measured and what was not.
+
+## Versioning (strict)
+
+- `0.1.0` is the untouched original (commit `010a5a0`, tag `v0.1.0`). Never edit, rebase or
+  rewrite it. If the tag is missing on the remote, recreate it on `010a5a0` only.
+- Every change after it belongs to `0.1.1` or later. Current working version: **0.1.1**.
+- Each change adds a line to `CHANGELOG.md` under the current version. The version in
+  `pyproject.toml` must equal the newest changelog heading (`tests/test_version.py`).
+- Do not change the derivation (`SALT`, HKDF labels, candidate rules) inside 0.1.x; that
+  changes every derived key and needs a new `SALT` label and a new minor version.
+- Results, assessments and test-plan entries should name the version they were produced with.
