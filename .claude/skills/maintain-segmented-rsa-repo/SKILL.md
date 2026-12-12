@@ -8,18 +8,20 @@ description: Repository housekeeping for the segmented RSA project, covering lay
 ## Layout
 
 - `segmented_rsa_unrestricted.py`: generator, CLI, `make_key`.
+- `segmented_rsa_keys.py`: `SegmentedRSAKey` class and strict transcript format (no new derivation).
 - `Conventional Code/conventional_rsa.py`: baseline. `tests/test_conventional_rsa.py` is the copy
   pytest runs. `Conventional Code/tests/test_conventional_rsa.py` is a near-duplicate that
   `pyproject.toml` does not collect; keep them in sync or remove one.
 - `research/cryptanalysis/`: diagnostics, exact toy distribution, seed-leak attack and tests.
-- `research/integrity/`: verifier and fault-injection tests.
+- `research/integrity/`: verifier, independent derivation, `strict_verify.py` (CLI), `fault_sweep.py`,
+  `full_check.py` (everything, one exit code) and their tests.
 - `research/ASSESSMENT.md`, `research/NEXT_TEST_PLAN.txt`: current findings and plan.
 - `docs/diagrams/*.svg`, `docs/*.pdf`: describe the implementation; update them if the
   algorithm changes.
 
 ## Before committing
 
-1. `python -m pytest -q`, and the 30-run flake loop if randomness is involved (`run-research-battery`).
+1. `python research/integrity/full_check.py` (includes pytest), and the 30-run flake loop if randomness is involved (`run-research-battery`).
 2. If the candidate derivation changed, change the salt version label and the known-answer tests.
 3. Update `research/ASSESSMENT.md` or `NEXT_TEST_PLAN.txt` when a result changes.
 4. Check README statements still match the code (segment eligibility, constraints, commands).

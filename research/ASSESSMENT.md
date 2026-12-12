@@ -123,7 +123,11 @@ it as indicative only; it is not the full Test D benchmark.
 ## Not done
 
 - No lattice or Coppersmith implementation, so no RSA-size attack result.
-- No cross-prime variant, no 1024-bit benchmark, no independent verifier.
+- No cross-prime variant and no 1024-bit benchmark.
+- Integrity (0.1.1): an independent re-derivation (same author, same specification),
+  known-answer vectors, a strict verification command and byte-level fault injection exist
+  (`research/integrity/`). Transcript provenance is not covered: a self-consistent forged
+  transcript passes, because nothing authenticates it.
 - No formal reduction, side-channel analysis, or review of SymPy's primality test.
 - The exact-distribution result is at toy size; the general statement rests on
   the symmetry argument above.

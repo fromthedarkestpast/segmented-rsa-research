@@ -40,6 +40,11 @@ Confirm each line above against the code before relying on it; the code is the r
 
 ## Status
 
+Strict command: `python research/integrity/strict_verify.py transcript.json` (exit 0/1/2) and
+`python research/integrity/full_check.py` for everything. Byte-level fault injection lives in
+`research/integrity/fault_sweep.py`. Forgery of a self-consistent transcript is not detectable
+without authentication.
+
 Done: `research/integrity/independent_derivation.py` implements the specification above from
 `hashlib` and `hmac` only, and `research/integrity/vectors/v1.json` holds five known-answer
 vectors; `test_independent_derivation.py` checks both implementations against them and against

@@ -64,7 +64,11 @@ COMPLETED
   (64-256 bit) and on 5 versioned known-answer vectors (vectors/v1.json). Same author
   and same spec, so a shared misreading would not be caught. Still open: canonical
   serialization of whole transcripts, byte-level fault injection, adversarial rewrites.
-  Suite: 30 tests.
+- Test A, second part (0.1.1): strict_verify.py (exit-code command), canonical transcript format,
+  byte-level fault injection (~12,800 single-character substitutions, deletions and truncations,
+  none accepted), and full_check.py. Still open: authenticated transcripts (forgery of a
+  self-consistent transcript is possible and undetected by design) and a second author.
+  Derivation unchanged: the original 0.1.0 generator reproduces all 5 known-answer vectors.
 
 NEXT PRIORITIES
 
